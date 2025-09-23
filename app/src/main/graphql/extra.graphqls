@@ -4,4 +4,8 @@ extend schema
     import: ["@typePolicy"]
 )
 
-extend type User @typePolicy(keyFields: "id")
+#extend type Timeline @typePolicy(keyFields: "id")
+#
+#extend type TimelineTimeline @typePolicy(keyFields: "id")
+#
+#extend type TimelineTimelineEntry @typePolicy(keyFields: "entry_id")

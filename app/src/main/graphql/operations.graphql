@@ -1,13 +1,299 @@
-query Users {
-    users {
+query GetTimeline {
+    timeline_response {
+        __typename
         id
-        someField
-        someObject {
-            someField
-            someObject {
-                someField
-                someObject {
-                    someField
+        timeline {
+            __typename
+            id
+            instructions {
+                __typename
+                entries {
+                    __typename
+                    entry_id
+                    sort_index
+                    content {
+                        __typename
+                        client_event_info {
+                            __typename
+                            component
+                            element
+                            details {
+                                __typename
+                                timelines_details {
+                                    __typename
+                                    injection_type
+                                    controller_data
+                                }
+                            }
+                        }
+                        content {
+                            __typename
+                            tweet_results {
+                                __typename
+                                id
+                                rest_id
+                                result {
+                                    __typename
+                                    #                                    id
+                                    rest_id
+                                    legacy {
+                                        __typename
+                                        full_text
+                                        created_at_ms
+                                        display_text_range
+                                        entities {
+                                            __typename
+                                            user_mentions {
+                                                __typename
+                                                id_str
+                                                indices
+                                                name
+                                                screen_name
+                                            }
+                                            urls {
+                                                __typename
+                                                display_url
+                                                expanded_url
+                                                url
+                                                indices
+                                            }
+                                            hashtags {
+                                                __typename
+                                                indices
+                                                text
+                                            }
+                                            symbols {
+                                                __typename
+                                                indices
+                                                text
+                                            }
+                                        }
+                                        favorite_count
+                                        favorited
+                                        retweeted
+                                        retweet_count
+                                        reply_count
+                                        bookmark_count
+                                        bookmarked
+                                        repostedStatusResults {
+                                            __typename
+                                            result {
+                                                __typename
+                                                id
+                                                rest_id
+                                                views { __typename }
+                                                legacy {
+                                                    __typename
+                                                    full_text
+                                                    created_at_ms
+                                                    display_text_range
+                                                    entities {
+                                                        __typename
+                                                        user_mentions {
+                                                            __typename
+                                                            id_str
+                                                            indices
+                                                            name
+                                                            screen_name
+                                                        }
+                                                        urls {
+                                                            __typename
+                                                            display_url
+                                                            expanded_url
+                                                            url
+                                                            indices
+                                                        }
+                                                        hashtags {
+                                                            __typename
+                                                            indices
+                                                            text
+                                                        }
+                                                        symbols {
+                                                            __typename
+                                                            indices
+                                                            text
+                                                        }
+                                                    }
+                                                    favorite_count
+                                                    favorited
+                                                    retweeted
+                                                    retweet_count
+                                                    reply_count
+                                                    bookmark_count
+                                                    bookmarked
+                                                }
+                                                core {
+                                                    __typename
+                                                    user_results {
+                                                        __typename
+                                                        rest_id
+                                                        result {
+                                                            __typename
+                                                            rest_id
+                                                            avatar { __typename image_url }
+                                                            is_blue_verified
+                                                            dm_permissions { __typename can_dm }
+                                                            media_permissions { __typename can_media_tag }
+                                                            relationship_perspectives {
+                                                                __typename
+                                                                blocked_by
+                                                                blocking
+                                                                followed_by
+                                                                following
+                                                                live_following
+                                                                muting
+                                                            }
+                                                            follow_request_sent
+                                                            advertiser_info {
+                                                                __typename
+                                                                advertiser_account_service_levels
+                                                                advertiser_account_type
+                                                            }
+                                                            core { __typename name screen_name }
+                                                            legacy { __typename created_at_ms }
+                                                            profile_bio {
+                                                                __typename
+                                                                description
+                                                                entities {
+                                                                    __typename
+                                                                    description {
+                                                                        __typename
+                                                                        user_mentions {
+                                                                            __typename
+                                                                            id_str
+                                                                            indices
+                                                                            name
+                                                                            screen_name
+                                                                        }
+                                                                        urls { __typename }
+                                                                        hashtags { __typename }
+                                                                        symbols { __typename }
+                                                                    }
+                                                                }
+                                                            }
+                                                            relationship_counts {
+                                                                __typename
+                                                                followers
+                                                                following
+                                                            }
+                                                            location { __typename location }
+                                                            pinned_items { __typename tweet_ids_str }
+                                                            banner { __typename image_url }
+                                                            privacy { __typename protected suspended }
+                                                            affiliates_highlighted_label { __typename }
+                                                            verification { __typename is_blue_verified verified }
+                                                            super_follow_eligible
+                                                            super_followed_by
+                                                            super_following
+                                                            smart_blocked_by
+                                                            smart_blocking
+                                                            has_graduated_access
+                                                            profile_image_shape
+                                                        }
+                                                    }
+                                                }
+                                                is_translatable
+                                                grok_analysis_button
+                                                conversation_muted
+                                                edit_control {
+                                                    __typename
+                                                    ... on EditControlInitial {
+                                                        edit_tweet_ids
+                                                        editable_until_msecs
+                                                        edits_remaining
+                                                        is_edit_eligible
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    views { __typename }
+                                    core {
+                                        __typename
+                                        user_results {
+                                            __typename
+                                            rest_id
+                                            result {
+                                                __typename
+                                                rest_id
+                                                avatar { __typename image_url }
+                                                is_blue_verified
+                                                dm_permissions { __typename can_dm }
+                                                media_permissions { __typename can_media_tag }
+                                                relationship_perspectives {
+                                                    __typename
+                                                    blocked_by
+                                                    blocking
+                                                    followed_by
+                                                    following
+                                                    live_following
+                                                    muting
+                                                }
+                                                follow_request_sent
+                                                advertiser_info {
+                                                    __typename
+                                                    advertiser_account_service_levels
+                                                    advertiser_account_type
+                                                }
+                                                core { __typename name screen_name }
+                                                legacy { __typename created_at_ms }
+                                                profile_bio {
+                                                    __typename
+                                                    description
+                                                    entities {
+                                                        __typename
+                                                        description {
+                                                            __typename
+                                                            user_mentions {
+                                                                __typename
+                                                                id_str
+                                                                indices
+                                                                name
+                                                                screen_name
+                                                            }
+                                                            urls { __typename }
+                                                            hashtags { __typename }
+                                                            symbols { __typename }
+                                                        }
+                                                    }
+                                                }
+                                                relationship_counts {
+                                                    __typename
+                                                    followers
+                                                    following
+                                                }
+                                                location { __typename location }
+                                                pinned_items { __typename tweet_ids_str }
+                                                banner { __typename image_url }
+                                                privacy { __typename protected suspended }
+                                                affiliates_highlighted_label { __typename }
+                                                verification { __typename is_blue_verified verified }
+                                                super_follow_eligible
+                                                super_followed_by
+                                                super_following
+                                                smart_blocked_by
+                                                smart_blocking
+                                                has_graduated_access
+                                                profile_image_shape
+                                            }
+                                        }
+                                    }
+                                    is_translatable
+                                    grok_analysis_button
+                                    conversation_muted
+                                    edit_control {
+                                        __typename
+                                        ... on EditControlInitial {
+                                            edit_tweet_ids
+                                            editable_until_msecs
+                                            edits_remaining
+                                            is_edit_eligible
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
