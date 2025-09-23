@@ -1,14 +1,217 @@
 type Query {
-    users: [User!]!
+    timeline_response: Timeline
+}
+
+type Timeline {
+    id: ID!
+    timeline: TimelineTimeline
+}
+
+type TimelineTimeline {
+    id: ID!
+    instructions: [TimelineAddEntries!]
+}
+
+type TimelineAddEntries {
+    entries: [TimelineTimelineEntry!]
+}
+
+type TimelineTimelineEntry {
+    entry_id: ID!
+    sort_index: String
+    content: TimelineTimelineItem
+}
+
+type TimelineTimelineItem {
+    client_event_info: TimelineClientEventInfo
+    content: TimelineTweet
+    tweet_display_type: String
+}
+
+type TimelineClientEventInfo {
+    component: String
+    element: String
+    details: TimelineClientEventDetails
+}
+
+type TimelineClientEventDetails {
+    timelines_details: TimelineTimelinesDetails
+}
+
+type TimelineTimelinesDetails {
+    injection_type: String
+    controller_data: String
+}
+
+type TimelineTweet {
+    tweet_results: TweetResults
+}
+
+type TweetResults {
+    id: ID!
+    rest_id: ID
+    result: Tweet
+}
+
+type Tweet {
+    id: ID!
+    rest_id: ID
+    legacy: LegacyTweet
+    views: ViewCountInfo
+    core: TweetCore
+    is_translatable: Boolean
+    grok_analysis_button: Boolean
+    conversation_muted: Boolean
+    edit_control: EditControl
+}
+
+type LegacyTweet {
+    full_text: String
+    created_at_ms: String
+    display_text_range: [Int!]
+    entities: EntitySet
+    favorite_count: Int
+    favorited: Boolean
+    retweeted: Boolean
+    retweet_count: Int
+    reply_count: Int
+    bookmark_count: Int
+    bookmarked: Boolean
+    repostedStatusResults: TweetResults
+}
+
+type EntitySet {
+    user_mentions: [ApiMentionEntity!]
+    urls: [UrlsEntity!]
+    hashtags: [ApiTagEntity!]
+    symbols: [ApiTagEntity!]
+}
+
+type ApiMentionEntity {
+    id_str: String!
+    indices: [Int!]
+    name: String
+    screen_name: String
+}
+
+type UrlsEntity {
+    display_url: String
+    expanded_url: String
+    url: String
+    indices: [Int!]
+}
+
+type ApiTagEntity {
+    indices: [Int!]
+    text: String
+}
+
+type ViewCountInfo {
+    dummy: Int
+}
+
+type TweetCore {
+    user_results: UserResults
+}
+
+type UserResults {
+    rest_id: ID
+    result: User
 }
 
 type User {
-    id: ID!
-    someField: Int!
-    someObject: SomeObject!
+    rest_id: ID!
+    avatar: UserAvatar
+    is_blue_verified: Boolean
+    dm_permissions: UserDMPermissions
+    media_permissions: UserMediaPermissions
+    relationship_perspectives: UserRelationshipPerspectives
+    follow_request_sent: Boolean
+    advertiser_info: UserAdvertiserInfo
+    core: UserCore
+    legacy: ApiUser
+    profile_bio: UserBio
+    relationship_counts: UserRelationshipCounts
+    location: UserLocation
+    pinned_items: UserPinnedInfo
+    banner: UserBanner
+    privacy: UserPrivacy
+    affiliates_highlighted_label: HighlightedUserLabelResponse
+    verification: UserVerification
+    super_follow_eligible: Boolean
+    super_followed_by: Boolean
+    super_following: Boolean
+    smart_blocked_by: Boolean
+    smart_blocking: Boolean
+    has_graduated_access: Boolean
+    profile_image_shape: String
 }
 
-type SomeObject {
-    someField: Int!
-    someObject: SomeObject
+type UserAvatar {
+    image_url: String
+}
+type UserDMPermissions {
+    can_dm: Boolean
+}
+type UserMediaPermissions {
+    can_media_tag: Boolean
+}
+type UserRelationshipPerspectives {
+    blocked_by: Boolean
+    blocking: Boolean
+    followed_by: Boolean
+    following: Boolean
+    live_following: Boolean
+    muting: Boolean
+}
+type UserAdvertiserInfo {
+    advertiser_account_service_levels: [String!]
+    advertiser_account_type: String
+}
+type UserCore {
+    name: String
+    screen_name: String
+}
+type ApiUser {
+    created_at_ms: String
+}
+type UserBio {
+    description: String
+    entities: UserEntities
+}
+type UserEntities {
+    description: EntitySet
+}
+type UserRelationshipCounts {
+    followers: Int
+    following: Int
+}
+type UserLocation {
+    location: String
+}
+type UserPinnedInfo {
+    tweet_ids_str: [String!]
+}
+type UserBanner {
+    image_url: String
+}
+type UserPrivacy {
+    protected: Boolean,
+    suspended: Boolean
+}
+type HighlightedUserLabelResponse {
+    dummy: Int
+}
+type UserVerification {
+    is_blue_verified: Boolean
+    verified: Boolean
+}
+
+union EditControl = EditControlInitial
+
+type EditControlInitial {
+    edit_tweet_ids: [ID!]
+    editable_until_msecs: String
+    edits_remaining: String
+    is_edit_eligible: Boolean
 }

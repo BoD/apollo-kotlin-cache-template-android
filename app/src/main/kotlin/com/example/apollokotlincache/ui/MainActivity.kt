@@ -16,7 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import com.apollographql.apollo.api.ApolloResponse
-import com.example.apollokotlincache.graphql.UsersQuery
+import com.example.apollokotlincache.graphql.GetTimelineQuery
 import com.example.apollokotlincache.ui.theme.ApolloKotlinCacheSampleTheme
 import kotlinx.coroutines.launch
 
@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
     setContent {
-      val response: ApolloResponse<UsersQuery.Data>? by viewModel.modelsFromCache.collectAsState(null)
+      val response: ApolloResponse<GetTimelineQuery.Data>? by viewModel.modelsFromCache.collectAsState(null)
       ApolloKotlinCacheSampleTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
           Column(
@@ -55,7 +55,7 @@ class MainActivity : ComponentActivity() {
 
                 else -> {
                   println("XXX UI notified")
-                  "Loaded, size=${response?.data?.users?.size}"
+                  "Loaded, size=${response!!.data?.timeline_response?.timeline?.instructions?.firstOrNull()?.entries?.size}"
                 }
               }
             )
